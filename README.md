@@ -3,6 +3,7 @@
 园区客户信息管理系统 HTML 演示，当前需求版本 **v1.5.0**，免登录。
 
 - [在线演示](https://waynezhu1992.github.io/jmcrm/)
+- [客户信息管理系统](jmcrm-v1.5.0.html#/backstage/workbench)
 - [v1.5.0 需求说明](docs/PRD-v1.5.0.md) · [红色需求清单](docs/v1.5.0-需求清单.html)
 - [v1.4.0 需求说明](docs/PRD-v1.4.0.md) · [红色需求清单](docs/v1.4.0-需求清单.html)
 - [v1.3.0 需求说明](docs/PRD-v1.3.0.md) · [红色需求清单](docs/v1.3.0-需求清单.html)
