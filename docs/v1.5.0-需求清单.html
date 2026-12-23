@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,"><title>v1.5.0 需求清单｜冷链公司合同登记表</title>
+<style>
+body{margin:0;background:#f3f6fa;color:#243047;font:15px/1.75 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif}main{max-width:990px;margin:32px auto;padding:30px 36px;background:white;border:1px solid #e3eaf1;border-radius:8px}h1,h2{line-height:1.4}h1{font-size:26px;margin:10px 0}h2{font-size:19px;margin:26px 0 13px}a{color:#1865b4;margin-right:20px}table{width:100%;border-collapse:collapse}th,td{text-align:left;vertical-align:top;border:1px solid #e5ebf2;padding:8px 12px}th{background:#f5f7fb}td:first-child,.version{color:#c52c35;font-weight:600}td:nth-child(2){white-space:nowrap}.note{background:#f5f7fb;padding:12px 16px}li{margin-bottom:6px}ol{padding-left:22px}@media(max-width:750px){main{margin:0;padding:16px}td,th{padding:6px}td:nth-child(2){white-space:normal}}
+</style></head><body><main>
+<div class="version">v1.5.0 · 客户管理系统</div><h1>合同管理改用冷链公司合同登记表</h1>
+<p>合同录入、查询和审批统一采用「2026年（冷链公司）合同登记表」A3:P4 的双层表头。合同当事人展开为甲方、乙方和丙方，共 16 列。表名、填报单位与更新日期说明、末行重大合同统计均不作为单份合同的录入字段。</p>
+<nav><a href="../versions/v1.5.0/#/backstage/contractinfo/contractinfo/add">新增合同</a><a href="../versions/v1.5.0/#/backstage/contractinfo/contractinfo">合同录入</a><a href="../versions/v1.5.0/#/backstage/contractinfo/contract">合同查询</a><a href="../versions/v1.5.0/#/backstage/contractinfo/contractaudit">合同审批</a></nav>
+<h2>一、合同录入 · 新增及编辑</h2>
+<p>移除从钉钉同步合同的入口、合同来源及钉钉合同审批单号。以台账字段替换原申请表，不再要求填写承办部门、所在部门、拟签约日期、明细表格、法律意见书、合同附件等原模板内容。沿用原型的公司副标题、表单组件及红色变更标识。</p>
+<p class="note">台账没有标注统一的必填规则。下表为原型根据列值和原有客户关联要求采用的录入规则，供评审确认。</p>
+<table><thead><tr><th>台账字段</th><th>原型约束</th><th>填写及取数规则</th></tr></thead><tbody>
+<tr><td>A 序号</td><td>自动生成</td><td>新增时按已有最大序号递增，编辑不重排。仅用于台账展示，不替代原合同 ID。</td></tr>
+<tr><td>B 送审时间</td><td>必填</td><td>日期选择，默认当天，可修改。与系统实际提交审批的操作时间分开记录。</td></tr>
+<tr><td>C 送审单位</td><td>自动带出，只读</td><td>新增时固定为湖北农谷冷链供应链有限公司，不可修改或清空。编辑历史合同时保留已登记的单位。</td></tr>
+<tr><td>D 送审人</td><td>必填</td><td>默认当前账号姓名，可编辑。送审人文字不改变原审批人分派。</td></tr>
+<tr><td>E 合同名称</td><td>必填</td><td>文本输入，去除首尾空格。合同列表、详情、回款计划均显示该名称。</td></tr>
+<tr><td>F 合同金额（元）</td><td>可空</td><td>固定总额须为正数，最多两位小数。支持按单、按人、按卷、按月、按年等单价描述，可分行填写，如“120元/月”。不将单价折算为合同总额。</td></tr>
+<tr><td>G 合同类型</td><td>必填</td><td>可搜索单选，按本表实际出现的 17 类提供选项，保留表头中的分类参考说明。</td></tr>
+<tr><td>H 甲方</td><td>必填</td><td rowspan="3">在合同当事人中指定一方作为回款客户，默认甲方。指定方从当前账号有权登记的 CRM 客户中选择，其他方填名称。默认乙方为冷链公司，可改选客户所属方。选择丙方作为回款客户时，必须选定该客户。详情以“回款客户”标识对应方。</td></tr>
+<tr><td>I 乙方</td><td>必填</td></tr><tr><td>J 丙方（如有）</td><td>按需填写</td></tr>
+<tr><td>K 法审时间</td><td>选填</td><td>日期选择，独立记录，不新增审批节点。</td></tr>
+<tr><td>L 签订时间</td><td>选填</td><td>实际签订日期，未签订可留空。历史拟签约日期不当作实际签订时间。</td></tr>
+<tr><td>M 联系方式（对方）</td><td>选填</td><td>多行文本，可填联系人、手机号、座机等。</td></tr>
+<tr><td>N 履约期限</td><td>选填</td><td>可选择日期区间，也可以用文字约定，如“长期”“服务结束”“以销售主合同为准”。</td></tr>
+<tr><td>O 履约情况</td><td>必填</td><td>单选未签订、履约中、已完结，默认未签订。履约情况与合同审批状态分别展示。</td></tr>
+<tr><td>P 备注</td><td>选填</td><td>提供营收类、支出类建议值，可手动补充文字。</td></tr>
+</tbody></table>
+<p><b>合同类型：</b>仓储合同、买卖合同、服务合同、运输合同、承揽合同、借款合同、租赁合同、委托合同、无名合同、技术服务合同、复合型无名合同、技术咨询合同、充电平台运营服务类合同、加工合同、解除合同、借用合同、建设工程合同。</p>
+<h2>二、合同查询、合同录入及合同审批</h2>
+<ol><li>列表显示序号、合同名称、合同状态、合同类型、合同金额、合同当事人、履约情况、操作人、创建时间及操作。“合同当事人”居中显示在甲方、乙方、丙方三列上方。已审核列表另显示审核人、审核时间和审核意见。</li>
+<li>合同详情的基本信息按新增表单分为送审信息、合同信息、合同当事人、履约信息四组，保留全部 16 个台账字段。合同编号、合同状态和当前审核人显示在基本信息顶部，审批信息单独展示。</li>
+<li>按合同名称、合同当事人、合同类型、履约情况、操作人、创建时间和合同状态筛选。合同当事人匹配甲乙丙任意一方。操作人取创建合同的账号，创建时间取合同首次保存时间。两者与送审人、送审时间分别记录。已审核页另支持按审核人、审核时间筛选，审核人、审核时间和当次审核结果必须匹配同一条审批记录。姓名支持模糊匹配，日期范围包含起止日。查询页下载当前权限及筛选范围内的 16 列台账。</li>
+<li>沿用待审核、已审核页签和组长初审、部门经理终审。合同状态为草稿、待审核、初审通过、初审拒绝、终审通过、终审拒绝。仅有维护权限的草稿、初审拒绝、终审拒绝合同可编辑、删除或提交。</li></ol>
+<h2>三、客户详情 · 回款关联</h2>
+<ol><li>沿用客户 ID 和合同 ID 关联。新增回款计划仅选择本客户已终审通过且可见的合同。更换客户在合同中的甲乙丙位置，不按名称或排序重新归属。</li>
+<li>剩余金额＝合同总金额－该合同未作废的计划金额合计，最低为 0。未回款、回款中、已完结均占用额度，计划作废释放额度。单期金额须大于 0 且不超过剩余金额，剩余为 0 时禁止新增。</li></ol>
+<p class="note"><b>待确认的演示口径：</b>台账中有单价及空金额记录，未给出总额换算规则。原型保留原文，未明确固定总额时按可分配额度 0 处理；不使用单价推算额度。历史固定金额合同沿用原有计算方式。</p>
+</main></body></html>
